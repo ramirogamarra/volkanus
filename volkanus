@@ -1,0 +1,100 @@
+volkanus/
+│
+├── backend/
+│   ├── app/
+│   │   ├── routers/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── database.py
+│   │   └── main.py
+│   │
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── database/
+│
+├── docs/
+│
+├── docker-compose.yml
+│
+├── .gitignore
+│
+└── README.md
+  # Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Database
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.dbfastapi
+uvicorn
+sqlalchemy
+pydantic
+python-dotenv
+passlib
+bcrypt
+python-multipartfrom sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+DATABASE_URL = "sqlite:///../database/volkanus.db"
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    bind=engine,
+    autocommit=False,
+    autoflush=False
+)
+
+Base = declarative_base()from fastapi import FastAPI
+
+app = FastAPI(
+    title="Volkanus Manager",
+    version="1.0.0"
+)
+
+@app.get("/")
+def home():
+    return {
+        "system":"Volkanus Manager",
+        "status":"running"
+    }# Volkanus Manager
+
+Sistema de gestión financiera para Volkanus.
+
+## Tecnologías
+
+- FastAPI
+- React
+- SQLite
+- SQLAlchemy
+
+## Ejecutar Backend
+
+```bash
+uvicorn app.main:app --reload
